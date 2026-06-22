@@ -1378,7 +1378,13 @@ class PublishTocontroller extends UmbModalBaseElement {
                     </td>
                     <td>${item.Section ?? item.PropType ?? itemid}</td>
                     <td>
-                      <button type="button" class="syncmstr-link-button" @click=${() => this.showDetail(item.Node, itemid)}>
+                      <button
+                        type="button"
+                        class="syncmstr-link-button"
+                        @click=${(event) => {
+                          event.stopPropagation();
+                          this.showDetail(item.Node, itemid);
+                        }}>
                         View
                       </button>
                     </td>
