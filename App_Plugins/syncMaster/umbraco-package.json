@@ -1,0 +1,21 @@
+{
+  "$schema": "../../umbraco-package-schema.json",
+  "id": "SyncMaster",
+  "name": "SyncMaster",
+  "version": "17.0.0",
+  "extensions": [
+    {
+      "type": "modal",
+      "alias": "SyncMaster.PublishToModal",
+      "name": "Publish to server",
+      "element": "/App_Plugins/syncMaster/publish-to.element.js",
+      "elementName": "syncmaster-publish-to",
+      "meta": {
+        "modal": {
+          "type": "sidebar",
+          "size": "medium"
+        }
+      }
+    }
+  ]
+}
