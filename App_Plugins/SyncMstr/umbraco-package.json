@@ -1,0 +1,20 @@
+{
+  "$schema": "../../umbraco-package-schema.json",
+  "name": "SyncMstr",
+  "version": "1.0.0",
+  "extensions": [
+    {
+      "type": "backofficeEntryPoint",
+      "alias": "SyncMstr.EntryPoint.PublishTo",
+      "name": "SyncMstr Publish To Entry Point",
+      "js": "/App_Plugins/SyncMstr/publish-to.element.js"
+    },
+    {
+      "type": "modal",
+      "alias": "SyncMstr.Modal.PublishTo",
+      "name": "SyncMstr Publish To Modal",
+      "elementName": "syncmstr-publish-to",
+      "js": "/App_Plugins/SyncMstr/publish-to.element.js"
+    }
+  ]
+}
