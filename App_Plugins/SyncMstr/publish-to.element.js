@@ -492,15 +492,17 @@ export class SyncMstrPublishToElement extends LitElement {
       return nothing;
     }
 
+    const changeList = Array.isArray(changes) ? changes : [];
+
     return html`
       <div>
-        ${changes.length
+        ${changeList.length
           ? html`
               <post
-                .array=${changes}
-                array=${JSON.stringify(changes)}
-                .changecount=${changes.length}
-                changecount=${changes.length}
+                .array=${changeList}
+                array=${JSON.stringify(changeList)}
+                .changecount=${changeList.length}
+                changecount=${changeList.length}
                 .totalcount=${totalCount}
                 totalcount=${totalCount}
                 itemid=${itemId}
@@ -606,8 +608,10 @@ export class SyncMstrPublishToElement extends LitElement {
                                   id="stage1"
                                 >
                                   <input type="text" id="urlAddress" align="left" style="display:none" />
-                                  ${this.servers.map((server) => this.renderServer(server))}
-                                  ${!this.servers.length && !this.showLoader ? html`<div><h6>No server added for publish</h6></div>` : nothing}
+                                  ${(Array.isArray(this.servers) ? this.servers : []).map((server) => this.renderServer(server))}
+                                  ${!(Array.isArray(this.servers) ? this.servers : []).length && !this.showLoader
+                                    ? html`<div><h6>No server added for publish</h6></div>`
+                                    : nothing}
                                 </div>
                               </div>
                               ${this.renderSettings()}
@@ -617,9 +621,9 @@ export class SyncMstrPublishToElement extends LitElement {
 
                       ${this.renderRestorePoint()}
                       ${this.renderReport()}
-                      ${this.renderPost(this.showNode, this.nodeChanges, this.allNodes.length, 'Content')}
-                      ${this.renderPost(this.showMedia, this.mediaChanges, this.allNodes.length, 'Media')}
-                      ${this.renderPost(this.showDomain, this.domainChanges, this.allNodes.length, 'Domain')}
+                      ${this.renderPost(this.showNode, this.nodeChanges, (Array.isArray(this.allNodes) ? this.allNodes : []).length, 'Content')}
+                      ${this.renderPost(this.showMedia, this.mediaChanges, (Array.isArray(this.allNodes) ? this.allNodes : []).length, 'Media')}
+                      ${this.renderPost(this.showDomain, this.domainChanges, (Array.isArray(this.allNodes) ? this.allNodes : []).length, 'Domain')}
                       ${this.renderPost(this.showDocType, this.docTypeChanges, this.countDocType, 'ContentType')}
                       ${this.renderPost(this.showDataType, this.dataTypeChanges, this.countDataType, 'DataType')}
                       ${this.renderPost(this.showTemplate, this.templatesChanges, this.countTemplate, 'Template')}
@@ -638,6 +642,8 @@ export class SyncMstrPublishToElement extends LitElement {
   }
 }
 
-customElements.define('syncmstr-publish-to', SyncMstrPublishToElement);
+if (!customElements.get('syncmstr-publish-to')) {
+  customElements.define('syncmstr-publish-to', SyncMstrPublishToElement);
+}
 
 export default SyncMstrPublishToElement;
