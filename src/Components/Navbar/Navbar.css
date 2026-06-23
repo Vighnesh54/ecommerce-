@@ -9,6 +9,18 @@ box-shadow: 0 1px 3px -2px black;
     align-items: center;
     gap: 10px;
 }
+.nav-logo-mark {
+    align-items: center;
+    background: linear-gradient(135deg, #ff4141, #ff8a41);
+    border-radius: 50%;
+    color: white;
+    display: flex;
+    font-size: 24px;
+    font-weight: 700;
+    height: 54px;
+    justify-content: center;
+    width: 54px;
+}
 .nav-logo p{
     color: #171717;
     font-size: 38px;
@@ -76,6 +88,11 @@ box-shadow: 0 1px 3px -2px black;
 }
 .cart-icon-container {
   position: relative;
+  align-items: center;
+  color: #171717;
+  display: flex;
+  font-size: 30px;
+  text-decoration: none;
 }
 .cart-count {
   position: relative;

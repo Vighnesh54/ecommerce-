@@ -1,8 +1,11 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+test('renders the publish panel route', () => {
+  window.history.pushState({}, '', '/publish-to-server');
+
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+
+  expect(screen.getAllByText(/publish to server/i).length).toBeGreaterThan(0);
+  expect(screen.getByText(/select a target/i)).toBeInTheDocument();
 });

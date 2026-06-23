@@ -1,7 +1,5 @@
 import React, { useState, useContext } from "react";
 import "./Navbar.css";
-import logo from "../Assets/logo.jpg";
-import cart_icon from "../Assets/icon.jpg";
 import { Link } from "react-router-dom";
 import { CartContext } from "../../Context/CartContext"; // ✅ Correct import path
 
@@ -13,7 +11,7 @@ const Navbar = () => {
     <div className="navbar">
       {/* Logo Section */}
       <div className="nav-logo">
-        <img src={logo} alt="logo" />
+        <div className="nav-logo-mark">S</div>
         <p>SHOPPER</p>
       </div>
 
@@ -25,8 +23,12 @@ const Navbar = () => {
           </Link>
           {menu === "shop" ? <hr /> : null}
         </li>
-        
-        
+        <li onClick={() => setMenu("publish")}>
+          <Link style={{ textDecoration: "none" }} to="/publish-to-server">
+            Publish
+          </Link>
+          {menu === "publish" ? <hr /> : null}
+        </li>
       </ul>
 
       {/* Login and Cart Section */}
@@ -36,7 +38,7 @@ const Navbar = () => {
         </Link>
 
         <Link to="/cart" className="cart-icon-container">
-          <img src={cart_icon} alt="cart" className="cart-icon" />
+          <i className="cart-icon fas fa-cart-shopping" aria-label="cart" />
           {/* ✅ Dynamic Cart Count */}
           <div className="nav-cart-count">{getCartCount()}</div>
         </Link>
